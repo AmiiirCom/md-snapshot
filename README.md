@@ -7,7 +7,7 @@
 [![License](https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-blue?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-informational?style=flat-square)](https://github.com/AmiiirCom/md-snapshot/releases)
 
-📖 **Documentation:** [راهنمای کامل تنظیمات به فارسی (`GUIDE_FA.md`)](GUIDE_FA.md)
+📖 **Documentation:** [English Guide (`GUIDE_EN.md`)](GUIDE_EN.md) | [راهنمای فارسی (`GUIDE_FA.md`)](GUIDE_FA.md)
 
 ---
 

@@ -13,6 +13,7 @@ jobs:
   build:
     name: Build for ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -30,7 +31,7 @@ jobs:
             archive: tar.gz
 
           # macOS (Apple Silicon / arm64)
-          - os: macos-latest
+          - os: macos-26
             artifact_name: md-snapshot
             asset_name: md-snapshot-macos-arm64
             archive: tar.gz
@@ -74,6 +75,7 @@ jobs:
   create-release:
     name: Publish GitHub Release
     needs: build
+    if: always() && (needs.build.result == 'success' || needs.build.result == 'failure') && startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -84,6 +86,11 @@ jobs:
         with:
           path: release-assets
           merge-multiple: true
+
+      - name: Verify at least one artifact exists
+        run: |
+          ls -la release-assets
+          test -n "$(ls -A release-assets)"
 
       - name: Create Release and Upload Files
         uses: softprops/action-gh-release@v2
